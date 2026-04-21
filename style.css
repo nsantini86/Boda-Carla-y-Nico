@@ -1,0 +1,256 @@
+:root {
+    --celeste: #e3f2fd;
+    --rosa-viejo: #ad8b9c;
+    --rosa-pastel: #fce4ec;
+    --texto: #546e7a;
+    --texto-oscuro: #333;
+    --borde: #ddd;
+    --blanco: #fff;
+    --sombra: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--texto);
+    background-color: #fcfcfc;
+    overflow-x: hidden;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Asegura centrado global */
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* --- SECCIONES REUTILIZABLES --- */
+section, header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrado horizontal de hijos */
+    text-align: center;
+}
+
+.section-content {
+    width: 100%;
+    max-width: 800px;
+    padding: 60px 20px;
+}
+
+/* --- PORTADA (HERO) CORREGIDA --- */
+.hero {
+    background-color: var(--blanco);
+    padding: 60px 20px 40px 20px;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: var(--rosa-viejo);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.hero-image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 35px 0;
+}
+
+.hero-photo {
+    width: 85%;
+    max-width: 380px;
+    height: auto;
+    border-radius: 200px 200px 0 0; /* Forma de arco */
+    border: 10px solid var(--blanco);
+    box-shadow: var(--sombra);
+    display: block;
+}
+
+.date-display {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--texto);
+    font-weight: 300;
+}
+
+/* --- COUNTDOWN --- */
+.countdown-bg {
+    background-color: var(--celeste);
+    padding: 40px 20px;
+}
+
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.time-block span {
+    font-size: 2.8rem;
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: var(--texto-oscuro);
+}
+
+/* --- DETALLES (ACORDEONES) --- */
+.details-section {
+    background-color: var(--blanco);
+}
+
+.accordion {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto 0;
+    text-align: left;
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--borde);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 20px 10px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--texto-oscuro);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-body {
+    padding: 0 10px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    color: var(--texto);
+}
+
+.accordion-item.active .accordion-body {
+    max-height: 300px;
+    padding: 10px 10px 30px 10px;
+}
+
+.accordion-item.active .accordion-header .icon {
+    transform: rotate(45deg);
+    transition: 0.3s;
+}
+
+/* --- SECCIÓN MENÚ --- */
+.menu-section {
+    background-color: var(--rosa-pastel);
+}
+
+.menu-image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.menu-photo {
+    max-width: 90%;
+    height: auto;
+    border: 8px solid var(--blanco);
+    box-shadow: var(--sombra);
+    border-radius: 15px;
+}
+
+/* --- FORMULARIO RSVP --- */
+.rsvp-section {
+    background-color: var(--blanco);
+}
+
+.rsvp-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto 0;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--texto-oscuro);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+}
+
+.btn-send {
+    width: 100%;
+    background-color: var(--texto-oscuro);
+    color: var(--blanco);
+    padding: 18px;
+    border: none;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-send:hover {
+    background-color: var(--rosa-viejo);
+}
+
+/* --- EFECTOS DE REVELADO --- */
+.section-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+.section-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- ADAPTACIÓN MÓVIL --- */
+@media (max-width: 600px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .time-block span { font-size: 2rem; }
+    #countdown { gap: 15px; }
+}
